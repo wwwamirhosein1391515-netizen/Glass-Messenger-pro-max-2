@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Messenger - پیام‌رسان شیشه‌ای</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        :root {
+            --primary-color: #0088cc;
+            --primary-dark: #006699;
+            --secondary-color: #f0f0f0;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --bg-color: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --error-color: #f44336;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .liquid-glass {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            overflow: hidden;
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+            animation: liquid-flow 6s infinite linear;
+        }
+
+        @keyframes liquid-flow {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #0088cc, #00ccff);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            animation: logo-shine 4s infinite linear;
+        }
+
+        @keyframes logo-shine {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .logo i {
+            font-size: 60px;
+            color: white;
+            z-index: 2;
+        }
+
+        .app-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            text-align: right;
+            color: white;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .glass-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(to right, #0088cc, #00aaff);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 136, 204, 0.4);
+        }
+
+        .countdown {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .resend-link {
+            color: #00ccff;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .main-app {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0088cc, #00ccff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: white;
+            font-size: 16px;
+        }
+
+        .user-status {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            cursor: pointer;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .chat-info {
+            flex: 1;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            color: white;
+            font-size: 18px;
+        }
+
+        .chat-status {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            position: relative;
+            word-wrap: break-word;
+            animation: message-appear 0.3s ease-out;
+        }
+
+        @keyframes message-appear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #0088cc, #006699);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-bottom-left-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .message-input-container {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .input-wrapper {
+            flex: 1;
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .message-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .attach-btn, .send-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            cursor: pointer;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #0088cc, #006699);
+        }
+
+        .contacts-page {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        .contacts-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .contacts-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .contacts-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .contact-last-message {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            width: fit-content;
+            margin-bottom: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: typing-bounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing-bounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 480px) {
+            .container { height: 95vh; max-width: 100%; }
+            .logo { width: 100px; height: 100px; }
+            .logo i { font-size: 50px; }
+            .app-title { font-size: 28px; }
+            .message { max-width: 85%; }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container liquid-glass">
+        <!-- Login Page -->
+        <div id="loginPage" class="login-page">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h1 class="app-title">Glass Messenger</h1>
+            <p class="app-subtitle">پیام‌رسان شیشه‌ای با جلوه‌های مایع</p>
+            
+            <div class="input-group">
+                <label class="input-label" id="phoneLabel">شماره موبایل</label>
+                <input type="tel" id="phoneInput" class="glass-input" placeholder="09*********" maxlength="11">
+            </div>
+            
+            <div class="input-group" id="codeGroup" style="display: none;">
+                <label class="input-label" id="codeLabel">کد تأیید</label>
+                <input type="text" id="codeInput" class="glass-input" placeholder="کد ۶ رقمی" maxlength="6">
+                <div class="countdown" id="countdown">کد تا <span id="timeLeft">120</span> ثانیه دیگر معتبر است</div>
+            </div>
+            
+            <button id="submitBtn" class="btn-primary" onclick="handleSubmit()">ارسال کد تأیید</button>
+            
+            <div id="resendLink" class="resend-link" style="display: none;" onclick="resendCode()">ارسال مجدد کد</div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="main-app">
+            <!-- Header -->
+            <div class="header">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">ش</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">شخصی کاربر</div>
+                        <div class="user-status">آنلاین</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="icon-btn" onclick="showContacts()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="icon-btn" onclick="showSettings()">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div id="chatContainer" class="chat-container">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-avatar" id="chatAvatar">م</div>
+                    <div class="chat-info">
+                        <div class="chat-name" id="chatName">محمدرضا</div>
+                        <div class="chat-status online" id="chatStatus">آنلاین</div>
+                    </div>
+                </div>
+
+                <!-- Messages Area -->
+                <div class="messages-area" id="messagesArea">
+                    <div class="message received">
+                        سلام! چطوری؟
+                        <div class="message-time">۱۰:۳۰</div>
+                    </div>
+                    <div class="message sent">
+                        سلام! خوبم ممنون. تو چطور؟
+                        <div class="message-time">۱۰:۳۲</div>
+                    </div>
+                    <div class="message received">
+                        من هم خوبم. برنامه جدیدمون چطوره؟
+                        <div class="message-time">۱۰:۳۳</div>
+                    </div>
+                    <div class="message sent">
+                        عالیه! جلوه‌های شیشه مایع واقعاً جذابه
+                        <div class="message-time">۱۰:۳۵</div>
+                    </div>
+                    
+                    <div id="typingIndicator" class="typing-indicator" style="display: none;">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <span>در حال تایپ...</span>
+                    </div>
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-container">
+                    <div class="input-wrapper">
+                        <input type="text" class="message-input" id="messageInput" placeholder="پیام خود را بنویسید...">
+                        <div class="attach-btn" onclick="attachFile()">
+                            <i class="fas fa-paperclip"></i>
+                        </div>
+                    </div>
+                    <div class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts Page -->
+            <div id="contactsPage" class="contacts-page">
+                <div class="contacts-header">
+                    <div class="contacts-title">مخاطبین</div>
+                    <input type="text" class="search-box" id="contactSearch" placeholder="جستجوی مخاطب...">
+                </div>
+                
+                <div class="contacts-list" id="contactsList">
+                    <!-- Contacts will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item active" id="navChats" onclick="showChats()">
+                    <i class="fas fa-comments nav-icon"></i>
+                    <span class="nav-label">چت‌ها</span>
+                </div>
+                <div class="nav-item" id="navContacts" onclick="showContactsPage()">
+                    <i class="fas fa-users nav-icon"></i>
+                    <span class="nav-label">مخاطبین</span>
+                </div>
+                <div class="nav-item" id="navProfile" onclick="showProfile()">
+                    <i class="fas fa-user nav-icon"></i>
+                    <span class="nav-label">پروفایل</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">پیام ارسال شد</span>
+    </div>
+
+    <script>
+        // State variables
+        let isLoginPhase = true;
+        let verificationCode = "123456"; // کد ثابت
+        let countdownInterval = null;
+        let timeLeft = 120;
+        let currentPage = 'chats';
+        let contacts = [];
+        let currentUser = "شخصی کاربر";
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('phoneInput');
+            phoneInput.addEventListener('input', formatPhoneNumber);
+            
+            const codeInput = document.getElementById('codeInput');
+            codeInput.addEventListener('input', validateCodeInput);
+            
+            const messageInput = document.getElementById('messageInput');
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            const contactSearch = document.getElementById('contactSearch');
+            contactSearch.addEventListener('input', filterContacts);
+            
+            loadSampleContacts();
+        });
+
+        function formatPhoneNumber() {
+            let phone = document.getElementById('phoneInput').value.replace(/\D/g, '');
+            if (phone.length > 0) {
+                if (phone.startsWith('0')) phone = phone.substring(1);
+                if (phone.length > 10) phone = phone.substring(0, 10);
+            }
+            document.getElementById('phoneInput').value = phone;
+            validatePhoneNumber();
+        }
+
+        function validatePhoneNumber() {
+            const phone = document.getElementById('phoneInput').value;
+            const isValid = phone.length === 10;
+            document.getElementById('submitBtn').disabled = !isValid;
+            return isValid;
+        }
+
+        function validateCodeInput() {
+            const code = document.getElementById('codeInput').value;
+            const isValid = code.length === 6;
+            document.getElementById('submitBtn').disabled = !isValid;
+            return isValid;
+        }
+
+        function handleSubmit() {
+            if (isLoginPhase) {
+                sendVerificationCode();
+            } else {
+                verifyCode();
+            }
+        }
+
+        function sendVerificationCode() {
+            const phone = document.getElementById('phoneInput').value;
+            
+            if (!validatePhoneNumber()) {
+                showToast("لطفاً شماره موبایل معتبر وارد کنید", "error");
+                return;
+            }
+            
+            // همیشه کد 123456
+            verificationCode = "123456";
+            
+            // نمایش کد به کاربر
+            alert(`کد تأیید شما: 123456\n\nاین کد را در برنامه وارد کنید.`);
+            
+            isLoginPhase = false;
+            document.getElementById('phoneLabel').textContent = "کد تأیید";
+            document.getElementById('phoneInput').style.display = 'none';
+            document.getElementById('codeGroup').style.display = 'block';
+            document.getElementById('submitBtn').textContent = "تأیید کد";
+            document.getElementById('submitBtn').disabled = false;
+            
+            document.getElementById('resendLink').style.display = 'block';
+            startCountdown();
+            showToast("کد تأیید برای شما ارسال شد", "success");
+        }
+
+        function startCountdown() {
+            timeLeft = 120;
+            const timeLeftElement = document.getElementById('timeLeft');
+            timeLeftElement.textContent = timeLeft;
+            
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            countdownInterval = setInterval(function() {
+                timeLeft--;
+                timeLeftElement.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    showToast("کد منقضی شد", "error");
+                }
+            }, 1000);
+        }
+
+        function resendCode() {
+            if (timeLeft > 0) {
+                showToast("لطفاً صبر کنید", "error");
+                return;
+            }
+            
+            // همیشه کد 123456
+            verificationCode = "123456";
+            
+            alert("کد جدید: 123456");
+            startCountdown();
+            document.getElementById('resendLink').style.display = 'none';
+            showToast("کد جدید ارسال شد", "success");
+        }
+
+        function verifyCode() {
+            const enteredCode = document.getElementById('codeInput').value;
+            
+            if (enteredCode === verificationCode) {
+                clearInterval(countdownInterval);
+                showToast("ورود موفقیت‌آمیز بود", "success");
+                
+                const phone = document.getElementById('phoneInput').value;
+                currentUser = "کاربر " + phone.substring(0, 3) + "***";
+                document.getElementById('userName').textContent = currentUser;
+                document.getElementById('userAvatar').textContent = currentUser.charAt(0);
+                
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'flex';
+                
+            } else {
+                showToast("کد وارد شده نادرست است", "error");
+            }
+        }
+
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage(message, 'sent', getCurrentTime());
+            messageInput.value = '';
+            
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                const replies = [
+                    "خیلی جالب است!",
+                    "بله درست می‌گی",
+                    "منتظر پیامت بودم",
+                    "فکر جالبیه",
+                    "چطور به این فکر کردی؟"
+                ];
+                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                addMessage(randomReply, 'received', getCurrentTime());
+            }, 1500 + Math.random() * 2000);
+            
+            showToast("پیام ارسال شد", "success");
+        }
+
+        function addMessage(text, type, time) {
+            const messagesArea = document.getElementById('messagesArea');
+            const typingIndicator = document.getElementById('typingIndicator');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `${text}<div class="message-time">${time}</div>`;
+            
+            if (typingIndicator.style.display !== 'none') {
+                messagesArea.insertBefore(messageDiv, typingIndicator);
+            } else {
+                messagesArea.appendChild(messageDiv);
+            }
+            
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+            messageDiv.style.animation = 'message-appear 0.3s ease-out';
+        }
+
+        function showTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            typingIndicator.style.display = 'flex';
+            const messagesArea = document.getElementById('messagesArea');
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            return `${hours}:${minutes}`;
+        }
+
+        function loadSampleContacts() {
+            contacts = [
+                { id: 1, name: "محمدرضا", lastMessage: "سلام! چطوری؟", time: "۱۰:۳۰", avatar: "م", color: "#ff6b6b", online: true },
+                { id: 2, name: "فاطمه", lastMessage: "فردا جلسه داریم", time: "دیروز", avatar: "ف", color: "#4ecdc4", online: true },
+                { id: 3, name: "علی", lastMessage: "فایل رو برات فرستادم", time: "دیروز", avatar: "ع", color: "#45b7d1", online: false },
+                { id: 4, name: "سارا", lastMessage: "مرسی از کمکت", time: "سه‌شنبه", avatar: "س", color: "#96ceb4", online: true },
+                { id: 5, name: "پویا", lastMessage: "کی برمی‌گردی؟", time: "دوشنبه", avatar: "پ", color: "#feca57", online: false },
+                { id: 6, name: "نازنین", lastMessage: "لطفاً تماس بگیر", time: "یکشنبه", avatar: "ن", color: "#ff9ff3", online: true },
+                { id: 7, name: "کامیار", lastMessage: "جواب سوالات رو داری؟", time: "شنبه", avatar: "ک", color: "#54a0ff", online: true },
+                { id: 8, name: "لیلا", lastMessage: "خوشحال شدم ببینمت", time: "جمعه", avatar: "ل", color: "#5f27cd", online: false }
+            ];
+            
+            renderContacts();
+        }
+
+        function renderContacts() {
+            const contactsList = document.getElementById('contactsList');
+            contactsList.innerHTML = '';
+            
+            contacts.forEach(contact => {
+                const contactItem = document.createElement('div');
+                contactItem.className = 'contact-item';
+                contactItem.onclick = () => openChat(contact);
+                
+                contactItem.innerHTML = `
+                    <div class="contact-avatar" style="background: ${contact.color};">${contact.avatar}</div>
+                    <div class="contact-info">
+                        <div class="contact-name">${contact.name} ${contact.online ? '<span style="color:#4caf50; font-size:12px;">●</span>' : ''}</div>
+                        <div class="contact-last-message">${contact.lastMessage}</div>
+                    </div>
+                    <div class="contact-time">${contact.time}</div>
+                `;
+                
+                contactsList.appendChild(contactItem);
+            });
+        }
+
+        function filterContacts() {
+            const searchTerm = document.getElementById('contactSearch').value.toLowerCase();
+            const contactItems = document.querySelectorAll('.contact-item');
+            
+            contactItems.forEach(item => {
+                const contactName = item.querySelector('.contact-name').textContent.toLowerCase();
+                item.style.display = contactName.includes(searchTerm) ? 'flex' : 'none';
+            });
+        }
+
+        function openChat(contact) {
+            document.getElementById('chatName').textContent = contact.name;
+            document.getElementById('chatAvatar').textContent = contact.avatar;
+            document.getElementById('chatAvatar').style.background = contact.color;
+            document.getElementById('chatStatus').textContent = contact.online ? 'آنلاین' : 'آفلاین';
+            document.getElementById('chatStatus').className = `chat-status ${contact.online ? 'online' : ''}`;
+            showChats();
+        }
+
+        function showChats() {
+            currentPage = 'chats';
+            document.getElementById('chatContainer').style.display = 'flex';
+            document.getElementById('contactsPage').style.display = 'none';
+            document.getElementById('navChats').classList.add('active');
+            document.getElementById('navContacts').classList.remove('active');
+            document.getElementById('navProfile').classList.remove('active');
+        }
+
+        function showContactsPage() {
+            currentPage = 'contacts';
+            document.getElementById('chatContainer').style.display = 'none';
+            document.getElementById('contactsPage').style.display = 'flex';
+            document.getElementById('navChats').classList.remove('active');
+            document.getElementById('navContacts').classList.add('active');
+            document.getElementById('navProfile').classList.remove('active');
+        }
+
+        function showProfile() {
+            showToast("صفحه پروفایل به زودی اضافه می‌شود", "info");
+            document.getElementById('navChats').classList.remove('active');
+            document.getElementById('navContacts').classList.remove('active');
+            document.getElementById('navProfile').classList.add('active');
+        }
+
+        function showContacts() {
+            showContactsPage();
+            document.getElementById('contactSearch').focus();
+        }
+
+        function showSettings() {
+            showToast("تنظیمات به زودی اضافه می‌شود", "info");
+        }
+
+        function attachFile() {
+            showToast("امکان ارسال فایل به زودی اضافه می‌شود", "info");
+        }
+
+        function showToast(message, type = "info") {
+            const toast = document.getElementById('toast');
+            let icon = "fas fa-info-circle";
+            if (type === "success") icon = "fas fa-check-circle";
+            if (type === "error") icon = "fas fa-exclamation-circle";
+            
+            toast.innerHTML = `<i class="${icon}"></i><span id="toastMessage">${message}</span>`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        setInterval(function() {
+            const names = ["محمدرضا", "فاطمه", "علی", "سارا"];
+            const messages = ["سلام چطوری؟", "کاری داشتی؟", "لطفاً تماس بگیر", "فایل رو دیدی؟"];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            
+            if (currentPage === 'chats' && document.getElementById('chatName').textContent !== randomName) {
+                showToast(`پیام جدید از ${randomName}`, "info");
+            }
+        }, 20000 + Math.random() * 20000);
+    </script>
+</body>
+</html>
